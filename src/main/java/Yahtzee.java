@@ -302,20 +302,15 @@ public class Yahtzee implements ActionListener {
     int num = (int)(Math.random()*6)+1; // Generate random dice number from [1,6]
     diceNums[dice-1]=num; // Store the result in the diceNums array
 
-    //Set button's icon based on the rolled number
-    if(num==1){
-      button.setIcon(new ImageIcon("face_1.png"));
-    }else if(num==2){
-      button.setIcon(new ImageIcon("face_2.png"));
-    }else if(num==3){
-      button.setIcon(new ImageIcon("face_3.png"));
-    }else if(num==4){
-      button.setIcon(new ImageIcon("face_4.png"));
-    }else if(num==5){
-      button.setIcon(new ImageIcon("face_5.png"));
-    }else{
-      button.setIcon(new ImageIcon("face_6.png"));
+    // Load the corresponding dice image
+    java.net.URL imageURL = Yahtzee.class.getResource("/face_" + num + ".png");
+
+    if (imageURL == null) {
+        System.err.println("Could not find dice image: face_" + num + ".png");
+    } else {
+        button.setIcon(new ImageIcon(imageURL));
     }
+
     button.setBackground(Color.GREEN); // Mark button as selected for reroll
     button.setActionCommand("Dice"+dice); // Update action command
     return button; //return updated button
